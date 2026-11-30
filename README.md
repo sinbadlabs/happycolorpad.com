@@ -10,7 +10,7 @@ Maintain `sitemap.xml` alongside the canonical pages. New guides belong under `g
 
 Run `python3 scripts/check_links.py` from the repository root. GitHub Actions runs the same check for local links and fragments, canonical URLs and the sitemap, and required guide images and practice downloads.
 
-The download buttons link directly to the [Happy ColorPad App Store listing](https://apps.apple.com/cn/app/happy-colorpad/id6768400422), which returned the product page from networks in mainland China and the United States. The home page also includes the Smart App Banner for Safari.
+The download buttons use the [official Happy ColorPad campaign link](https://apps.apple.com/app/apple-store/id6768400422?pt=128888196&ct=happycolorpad.com&mt=8) generated in App Store Connect. The home page also includes the Smart App Banner for Safari.
 
 ## GitHub Pages and domains
 
