@@ -1,0 +1,38 @@
+# Happy ColorPad website
+
+Static website for [www.happycolorpad.com](https://www.happycolorpad.com).
+
+## Local preview
+
+From the repository root, run `python3 -m http.server 8000 --bind 127.0.0.1` and open [http://127.0.0.1:8000/](http://127.0.0.1:8000/). GitHub Pages serves `404.html` for missing URLs. You can view that page directly at `/404.html` in the Python preview.
+
+Maintain `sitemap.xml` alongside the canonical pages. New guides belong under `guides/<slug>/` and should be linked from the guide directory and listed in the sitemap.
+
+The download buttons link directly to the [Happy ColorPad App Store listing](https://apps.apple.com/cn/app/happy-colorpad/id6768400422), which returned the product page from networks in mainland China and the United States. The home page also includes the Smart App Banner for Safari.
+
+## GitHub Pages and domains
+
+1. In the new repository, go to **Settings → Pages**. Select **Deploy from a branch**, **main**, and **/ (root)**. The root `.nojekyll` serves the static files directly. [GitHub Pages publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+2. Test the project at `https://sinbadlabs.com/happycolorpad.com/` before cutover. It inherits the current Pages domain from `sinbadlabs/sinbadlabs.github.io`. Navigation and asset URLs are relative to the project, while canonical and sharing URLs use the final domain. [GitHub Pages project domains](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages#using-a-custom-domain-across-multiple-repositories)
+3. At cutover, set the Pages **Custom domain** to `www.happycolorpad.com`. GitHub Pages adds the root `CNAME` to the publishing branch. [GitHub Pages custom domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)
+4. At the DNS provider, point the `www` CNAME directly to `sinbadlabs.github.io`. For the apex `@`, use an ALIAS/ANAME to the same hostname, or use the GitHub Pages A and AAAA records in the linked table. With both DNS names pointed to Pages and `www.happycolorpad.com` set as the custom domain, GitHub Pages redirects the apex to `www`. [GitHub Pages DNS records](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site#dns-records-for-your-custom-domain)
+5. Once Pages has provisioned the certificate, select **Enforce HTTPS**. Check the apex redirect with a deep path such as `https://happycolorpad.com/guides/`, and smoke-test the `www` site before switching the old URLs or App Store Connect links.
+
+## Old URL mapping
+
+Apply these mappings after the new site has passed its production smoke test. Match directory paths with or without the trailing slash and include their explicit `index.html` forms where exposed. Preserve query strings and fragments where supported.
+
+| Old path on `https://sinbadlabs.com` | New path on `https://www.happycolorpad.com` |
+| --- | --- |
+| `/colorpad/` | `/` |
+| `/colorpad/guides/` | `/guides/` |
+| `/colorpad/guides/make-a-cat-astronaut-coloring-page/` | `/guides/make-a-cat-astronaut-coloring-page/` |
+| `/colorpad/guides/color-your-own-coloring-pages-on-ipad/` | `/guides/color-your-own-coloring-pages-on-ipad/` |
+| `/colorpad/guides/make-the-main-subject-stand-out/` | `/guides/make-the-main-subject-stand-out/` |
+| `/colorpad/support/` | `/support/` |
+| `/colorpad/privacy/` and `/privacy/colorpad.html` | `/privacy/` |
+| `/colorpad/terms/` and `/terms/colorpad.html` | `/terms/` |
+| `/colorpad/guides/images/<filename>` | `/guides/images/<filename>` |
+| `/colorpad/screenshots/<filename>` | `/screenshots/<filename>` |
+
+Include the asset paths if the corresponding old files are removed, so existing direct links to screenshots and downloadable PNGs can still reach their files.
