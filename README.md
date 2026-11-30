@@ -8,6 +8,8 @@ From the repository root, run `python3 -m http.server 8000 --bind 127.0.0.1` and
 
 Maintain `sitemap.xml` alongside the canonical pages. New guides belong under `guides/<slug>/` and should be linked from the guide directory and listed in the sitemap.
 
+Run `python3 scripts/check_links.py` from the repository root. GitHub Actions runs the same check for local links and fragments, canonical URLs and the sitemap, and required guide images and practice downloads.
+
 The download buttons link directly to the [Happy ColorPad App Store listing](https://apps.apple.com/cn/app/happy-colorpad/id6768400422), which returned the product page from networks in mainland China and the United States. The home page also includes the Smart App Banner for Safari.
 
 ## GitHub Pages and domains
