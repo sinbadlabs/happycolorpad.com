@@ -64,7 +64,7 @@ REQUIRED_GUIDE_DOWNLOADS = {
     PLANT_GUIDE: {"plant-hero": PLANT_PRACTICE_PNG, "try-your-own": PLANT_PRACTICE_PNG},
 }
 REQUIRED_GUIDE_LINKS = {
-    (HOME, "coloring-guides"): (IMPORT_GUIDE, FOCUS_GUIDE, ASTRONAUT_GUIDE, PLANT_GUIDE),
+    (HOME, "coloring-guides"): (GUIDE_INDEX, IMPORT_GUIDE, ASTRONAUT_GUIDE),
     (HOME, "import-your-own-pictures"): (IMPORT_GUIDE,),
     (HOME, "links"): (GUIDE_INDEX,),
     (SUPPORT, "import-a-coloring-page"): (IMPORT_GUIDE,),

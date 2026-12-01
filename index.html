@@ -73,24 +73,57 @@
         <h1>Happy <span>ColorPad</span></h1>
         <p class="product-hero-tagline">A quiet place to color.</p>
         <p class="product-hero-summary">Choose a coloring page or import your own line art.</p>
-        <a class="primary-cta" href="https://apps.apple.com/app/apple-store/id6768400422?pt=128888196&amp;ct=happycolorpad.com&amp;mt=8">Download on the App Store <span aria-hidden="true">↗</span></a>
-        <p class="product-note">No ads <span aria-hidden="true">·</span> Artwork stays on your device</p>
+        <p class="product-note">No ads. Your artwork stays on your device.</p>
+        <a class="primary-cta" href="https://apps.apple.com/app/apple-store/id6768400422?pt=128888196&amp;ct=happycolorpad.com&amp;mt=8" aria-describedby="app-store-fallback">Download on the App Store <span aria-hidden="true">↗</span></a>
+        <p id="app-store-fallback" class="store-link-note">On the App Store home page, search for <strong>Happy ColorPad</strong>.</p>
       </div>
       <div class="product-hero-visual">
-        <span class="hero-spark hero-spark-one" aria-hidden="true">✦</span>
-        <span class="hero-spark hero-spark-two" aria-hidden="true">✦</span>
+        <div class="hero-art-page" role="img" aria-label="A rabbit coloring page shown partly in black and white and partly colored in peach, green, and blue.">
+          <div class="hero-art-paper">
+            <img
+              src="screenshots/hero/bunny-line-art-640.webp"
+              srcset="screenshots/hero/bunny-line-art-640.webp 640w, screenshots/hero/bunny-line-art-960.webp 960w"
+              sizes="(max-width: 600px) calc(70vw - 32px), (max-width: 1300px) 37vw, 480px"
+              alt=""
+              width="640"
+              height="640"
+              fetchpriority="high"
+            >
+            <img
+              class="hero-art-color"
+              src="screenshots/hero/bunny-colored-640.webp"
+              srcset="screenshots/hero/bunny-colored-640.webp 640w, screenshots/hero/bunny-colored-960.webp 960w"
+              sizes="(max-width: 600px) calc(70vw - 32px), (max-width: 1300px) 37vw, 480px"
+              alt=""
+              width="640"
+              height="640"
+              fetchpriority="high"
+            >
+          </div>
+        </div>
         <img
-          src="screenshots/hero.webp"
-          alt="Happy ColorPad gallery with coloring pages and a recently finished picture."
-          width="2360"
-          height="1640"
-          fetchpriority="high"
+          class="hero-art-canvas"
+          src="screenshots/hero/bunny-canvas.webp"
+          alt="The finished rabbit picture in the Happy ColorPad canvas, with the color palette and tools visible."
+          width="480"
+          height="691"
         >
       </div>
     </header>
 
     <section id="features" class="editorial-section">
       <div class="section-label"><h2>Inside Happy ColorPad</h2></div>
+      <div class="fact-list feature-details">
+        <article id="import-your-own-pictures" class="fact-item">
+          <h3>Import your own line art</h3>
+          <p>Bring in a drawing or a printable coloring page from Photos. <a href="guides/color-your-own-coloring-pages-on-ipad/">See how to color your own pages on iPad.</a></p>
+        </article>
+        <article id="for-families" class="fact-item">
+          <h3>Color together</h3>
+          <p>Choose a page together or pass the iPad around. Each project stays in the gallery so you can pick up where you left off.</p>
+        </article>
+      </div>
+
       <div id="screenshots" class="feature-list">
         <article class="feature-card">
           <div>
@@ -154,25 +187,14 @@
         </article>
       </div>
 
-      <div class="fact-list feature-details">
-        <article id="import-your-own-pictures" class="fact-item">
-          <h3>Import your own line art</h3>
-          <p>Bring in a drawing or a printable coloring page from Photos. <a href="guides/color-your-own-coloring-pages-on-ipad/">See how to color your own pages on iPad.</a></p>
-        </article>
-        <article id="for-families" class="fact-item">
-          <h3>Color together</h3>
-          <p>Choose a page together or pass the iPad around. Each project stays in the gallery so you can pick up where you left off.</p>
-        </article>
-      </div>
     </section>
 
     <section id="coloring-guides" class="editorial-section">
-      <div class="section-label"><h2>Coloring guides</h2></div>
+      <header class="section-label guide-section-heading">
+        <h2>Coloring guides</h2>
+        <a class="text-link" href="guides/">View all coloring guides <span aria-hidden="true">→</span></a>
+      </header>
       <div class="fact-list">
-        <article class="fact-item">
-          <h3><a href="guides/color-a-potted-plant/">Color a Potted Plant with Crayon, Watercolor, and Patterns</a></h3>
-          <p>Compare two ways to color the same leaf, then add a pattern to the pot.</p>
-        </article>
         <article class="fact-item">
           <h3><a href="guides/make-a-cat-astronaut-coloring-page/">Color a Cat Astronaut on the Moon</a></h3>
           <p>Try the free cat astronaut page or turn a pet photo into a drawing you can color.</p>
@@ -180,10 +202,6 @@
         <article class="fact-item">
           <h3><a href="guides/color-your-own-coloring-pages-on-ipad/">How to Color Your Own Coloring Pages on iPad</a></h3>
           <p>Bring a drawing into Happy ColorPad and try it with a downloadable bunny page.</p>
-        </article>
-        <article class="fact-item">
-          <h3><a href="guides/make-the-main-subject-stand-out/">How to Make the Main Subject Stand Out on a Coloring Page</a></h3>
-          <p>Compare two versions of the same drawing and see how one change in lightness shifts the focus.</p>
         </article>
       </div>
     </section>
