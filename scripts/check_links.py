@@ -26,9 +26,11 @@ GUIDE_INDEX = GUIDES / "index.html"
 IMPORT_GUIDE = GUIDES / "color-your-own-coloring-pages-on-ipad/index.html"
 FOCUS_GUIDE = GUIDES / "make-the-main-subject-stand-out/index.html"
 ASTRONAUT_GUIDE = GUIDES / "make-a-cat-astronaut-coloring-page/index.html"
+PLANT_GUIDE = GUIDES / "color-a-potted-plant/index.html"
 GUIDE_IMAGES = GUIDES / "images"
 BUNNY_PRACTICE_PNG = GUIDE_IMAGES / "bunny-coloring-page.png"
 ASTRONAUT_PRACTICE_PNG = GUIDE_IMAGES / "cat-astronaut-coloring-page.png"
+PLANT_PRACTICE_PNG = GUIDE_IMAGES / "potted-plant-coloring-page.png"
 SKY_COMPARISON_IMAGES = ("bunny-medium-sky.webp", "bunny-light-sky.webp")
 REQUIRED_GUIDE_IMAGES = {
     IMPORT_GUIDE: {
@@ -49,14 +51,20 @@ REQUIRED_GUIDE_IMAGES = {
         "save-to-photos": (ASTRONAUT_PRACTICE_PNG.name,),
         "import-and-color": ("ipad-cat-astronaut-import.webp", "ipad-cat-astronaut-colored.webp"),
     },
+    PLANT_GUIDE: {
+        "plant-hero": (PLANT_PRACTICE_PNG.name, "potted-plant-colored.webp"),
+        "compare-leaf": ("potted-plant-crayon-leaf.webp", "potted-plant-watercolor-leaf.webp"),
+        "pattern-the-pot": ("potted-plant-pot-body.webp", "potted-plant-pot-rim.webp"),
+    },
 }
 REQUIRED_GUIDE_DOWNLOADS = {
     IMPORT_GUIDE: {None: BUNNY_PRACTICE_PNG},
     FOCUS_GUIDE: {None: BUNNY_PRACTICE_PNG},
     ASTRONAUT_GUIDE: {"cat-astronaut-hero": ASTRONAUT_PRACTICE_PNG, "try-your-own": ASTRONAUT_PRACTICE_PNG},
+    PLANT_GUIDE: {"plant-hero": PLANT_PRACTICE_PNG, "try-your-own": PLANT_PRACTICE_PNG},
 }
 REQUIRED_GUIDE_LINKS = {
-    (HOME, "coloring-guides"): (IMPORT_GUIDE, FOCUS_GUIDE, ASTRONAUT_GUIDE),
+    (HOME, "coloring-guides"): (IMPORT_GUIDE, FOCUS_GUIDE, ASTRONAUT_GUIDE, PLANT_GUIDE),
     (HOME, "import-your-own-pictures"): (IMPORT_GUIDE,),
     (HOME, "links"): (GUIDE_INDEX,),
     (SUPPORT, "import-a-coloring-page"): (IMPORT_GUIDE,),
@@ -64,6 +72,7 @@ REQUIRED_GUIDE_LINKS = {
     (IMPORT_GUIDE, None): (GUIDE_INDEX, FOCUS_GUIDE, HOME, SUPPORT),
     (FOCUS_GUIDE, None): (GUIDE_INDEX, IMPORT_GUIDE, HOME, SUPPORT),
     (ASTRONAUT_GUIDE, None): (GUIDE_INDEX, IMPORT_GUIDE, HOME, SUPPORT),
+    (PLANT_GUIDE, None): (GUIDE_INDEX, IMPORT_GUIDE, HOME, SUPPORT),
 }
 CONTENT_CONTAINERS = {"article", "header", "nav", "section"}
 
