@@ -22,28 +22,29 @@ function showVerificationError() {
 }
 
 feedbackFields.disabled = false;
-if (turnstileApi) {
-  turnstileApi.ready(() => {
-    try {
-      feedbackWidgetId = turnstileApi.render(feedbackChallenge, {
-        sitekey: feedbackChallenge.dataset.sitekey,
-        action: feedbackChallenge.dataset.action,
-        appearance: 'interaction-only',
-        size: window.matchMedia('(max-width: 340px)').matches ? 'compact' : 'flexible',
-        'response-field': false,
-        callback: (token) => setFeedbackVerification(token),
-        'expired-callback': () => setFeedbackVerification('', verificationPrompt),
-        'timeout-callback': () => setFeedbackVerification('', verificationPrompt),
-        'error-callback': showVerificationError,
-        'unsupported-callback': showVerificationError,
-      });
-    } catch {
-      showVerificationError();
-    }
-  });
-} else {
-  showVerificationError();
-}
+window.addEventListener('load', () => {
+  if (!turnstileApi) {
+    showVerificationError();
+    return;
+  }
+
+  try {
+    feedbackWidgetId = turnstileApi.render(feedbackChallenge, {
+      sitekey: feedbackChallenge.dataset.sitekey,
+      action: feedbackChallenge.dataset.action,
+      appearance: 'interaction-only',
+      size: window.matchMedia('(max-width: 340px)').matches ? 'compact' : 'flexible',
+      'response-field': false,
+      callback: (token) => setFeedbackVerification(token),
+      'expired-callback': () => setFeedbackVerification('', verificationPrompt),
+      'timeout-callback': () => setFeedbackVerification('', verificationPrompt),
+      'error-callback': showVerificationError,
+      'unsupported-callback': showVerificationError,
+    });
+  } catch {
+    showVerificationError();
+  }
+}, { once: true });
 
 feedbackMessage.addEventListener('input', () => {
   feedbackMessage.setCustomValidity('');
