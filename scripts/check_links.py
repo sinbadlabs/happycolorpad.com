@@ -27,10 +27,12 @@ IMPORT_GUIDE = GUIDES / "color-your-own-coloring-pages-on-ipad/index.html"
 FOCUS_GUIDE = GUIDES / "make-the-main-subject-stand-out/index.html"
 ASTRONAUT_GUIDE = GUIDES / "make-a-cat-astronaut-coloring-page/index.html"
 PLANT_GUIDE = GUIDES / "color-a-potted-plant/index.html"
+BRIDGE_GUIDE = GUIDES / "turn-a-landmark-photo-into-a-coloring-page/index.html"
 GUIDE_IMAGES = GUIDES / "images"
 BUNNY_PRACTICE_PNG = GUIDE_IMAGES / "bunny-coloring-page.png"
 ASTRONAUT_PRACTICE_PNG = GUIDE_IMAGES / "cat-astronaut-coloring-page.png"
 PLANT_PRACTICE_PNG = GUIDE_IMAGES / "potted-plant-coloring-page.png"
+BRIDGE_PRACTICE_PNG = GUIDE_IMAGES / "stone-bridge-coloring-page.png"
 SKY_COMPARISON_IMAGES = ("bunny-medium-sky.webp", "bunny-light-sky.webp")
 REQUIRED_GUIDE_IMAGES = {
     IMPORT_GUIDE: {
@@ -56,12 +58,18 @@ REQUIRED_GUIDE_IMAGES = {
         "compare-leaf": ("potted-plant-crayon-leaf.webp", "potted-plant-watercolor-leaf.webp"),
         "pattern-the-pot": ("potted-plant-pot-body.webp", "potted-plant-pot-rim.webp"),
     },
+    BRIDGE_GUIDE: {
+        "bridge-hero": ("stone-bridge-photo.webp", BRIDGE_PRACTICE_PNG.name, "stone-bridge-colored.webp"),
+        "import-the-line-art": ("ipad-stone-bridge-import.webp",),
+        "tap-to-fill": ("ipad-stone-bridge-fill.webp",),
+    },
 }
 REQUIRED_GUIDE_DOWNLOADS = {
     IMPORT_GUIDE: {None: BUNNY_PRACTICE_PNG},
     FOCUS_GUIDE: {None: BUNNY_PRACTICE_PNG},
     ASTRONAUT_GUIDE: {"cat-astronaut-hero": ASTRONAUT_PRACTICE_PNG, "try-your-own": ASTRONAUT_PRACTICE_PNG},
     PLANT_GUIDE: {"plant-hero": PLANT_PRACTICE_PNG, "try-your-own": PLANT_PRACTICE_PNG},
+    BRIDGE_GUIDE: {"bridge-hero": BRIDGE_PRACTICE_PNG},
 }
 REQUIRED_GUIDE_LINKS = {
     (HOME, "coloring-guides"): (GUIDE_INDEX, IMPORT_GUIDE, ASTRONAUT_GUIDE),
@@ -73,6 +81,7 @@ REQUIRED_GUIDE_LINKS = {
     (FOCUS_GUIDE, None): (GUIDE_INDEX, IMPORT_GUIDE, HOME, SUPPORT),
     (ASTRONAUT_GUIDE, None): (GUIDE_INDEX, IMPORT_GUIDE, HOME, SUPPORT),
     (PLANT_GUIDE, None): (GUIDE_INDEX, IMPORT_GUIDE, HOME, SUPPORT),
+    (BRIDGE_GUIDE, None): (GUIDE_INDEX, IMPORT_GUIDE, HOME, SUPPORT),
 }
 CONTENT_CONTAINERS = {"article", "header", "nav", "section"}
 

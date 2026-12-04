@@ -797,6 +797,54 @@ body > footer:not(.brand-footer) p {
   margin: 1rem 0 1.25rem;
 }
 
+.guide-triptych {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.guide-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.2rem;
+  margin: 1.2rem 0;
+}
+
+.guide-photo-credit,
+.guide-copy-status {
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+
+.guide-prompt {
+  margin: 1rem 0;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--cream);
+}
+
+.guide-copy-button {
+  min-height: 2.5rem;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.guide-copy-button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.guide-copy-status:not(:empty) {
+  margin-inline-start: 0.55rem;
+}
+
 .guide-comparison figure {
   margin: 0;
 }
@@ -934,7 +982,8 @@ body > footer:not(.brand-footer) p {
     flex-direction: column;
   }
 
-  .guide-practice {
+  .guide-practice,
+  .guide-triptych {
     grid-template-columns: 1fr;
   }
 }
