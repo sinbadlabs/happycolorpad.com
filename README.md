@@ -12,6 +12,12 @@ Run `python3 scripts/check_links.py` from the repository root. GitHub Actions ru
 
 The download buttons use the [official Happy ColorPad campaign link](https://apps.apple.com/app/apple-store/id6768400422?pt=128888196&ct=happycolorpad.com&mt=8) generated in App Store Connect. The home page also includes the Smart App Banner for Safari.
 
+## Website feedback
+
+The Support page uses Cloudflare Turnstile with the `feedback` action. It sends a multipart `POST` with `message` and `cf-turnstile-response` to `https://feedback.happycolorpad.com/`. The Worker is deployed separately and must allow the `https://www.happycolorpad.com` origin. The form expects `200` with `{"ok":true}` after the email service accepts the message for delivery.
+
+After publishing the site, submit a test from the live Support page and confirm receipt in the support inbox.
+
 ## GitHub Pages and domains
 
 1. In the new repository, go to **Settings → Pages**. Select **Deploy from a branch**, **main**, and **/ (root)**. The root `.nojekyll` serves the static files directly. [GitHub Pages publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
