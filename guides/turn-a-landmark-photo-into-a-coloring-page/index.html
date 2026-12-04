@@ -23,6 +23,7 @@
   <meta name="twitter:image:alt" content="A tan stone bridge over a turquoise river with green foliage visible through two small arches.">
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../style.css">
+  <script src="../../scripts/copy-guide-prompt.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
@@ -123,22 +124,5 @@
     <p>&copy; Sinbad Labs</p>
   </footer>
 
-  <script>
-    const copyPromptButton = document.getElementById("copy-photo-prompt");
-    const promptText = document.getElementById("photo-prompt");
-    const promptStatus = document.getElementById("photo-prompt-status");
-
-    if (navigator.clipboard?.writeText) {
-      copyPromptButton.hidden = false;
-      copyPromptButton.addEventListener("click", async () => {
-        try {
-          await navigator.clipboard.writeText(promptText.textContent.trim());
-          promptStatus.textContent = "Prompt copied.";
-        } catch {
-          promptStatus.textContent = "Select the prompt text to copy it.";
-        }
-      });
-    }
-  </script>
 </body>
 </html>

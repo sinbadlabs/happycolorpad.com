@@ -23,6 +23,7 @@
   <meta name="twitter:image:alt" content="The tabby in a blue spacesuit reaches for a yellow star in the finished coloring page.">
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../style.css">
+  <script src="../../scripts/copy-guide-prompt.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
@@ -38,21 +39,25 @@
     <article class="guide-article guide-astronaut">
       <header id="cat-astronaut-hero" class="hero">
         <h1>Color a Cat Astronaut on the Moon</h1>
-        <div class="guide-comparison">
+        <p class="subtext">An orange tabby looks up from a sunny path. In the drawing, that same upward glance becomes a reach for a star. Try the astronaut page on iPad, or pick a photo of your own pet and give it an adventure.</p>
+        <div class="guide-actions">
+          <a class="primary-cta" href="../images/cat-astronaut-coloring-page.png" download>Download the free line art (PNG)</a>
+          <a href="#make-your-own">Make a coloring page from your photo</a>
+        </div>
+        <div class="guide-comparison guide-triptych">
           <figure>
             <img class="guide-image" src="../images/cat-astronaut-reference.webp" width="780" height="780" alt="An orange tabby with white paws looks up from a sunlit garden path.">
-            <figcaption>On Earth</figcaption>
+            <figcaption>Reference image</figcaption>
+          </figure>
+          <figure>
+            <img class="guide-image" src="../images/cat-astronaut-coloring-page.png" width="1254" height="1254" alt="Black-and-white drawing of a kitten in a spacesuit reaching for a star, with Earth and a rocket overhead.">
+            <figcaption>AI-generated line art</figcaption>
           </figure>
           <figure>
             <img class="guide-image guide-hero-result" src="../images/ipad-cat-astronaut-colored.webp" width="820" height="1180" alt="The tabby in a blue spacesuit reaches for a yellow star in the finished coloring page.">
-            <figcaption>On the Moon, colored in Happy ColorPad</figcaption>
+            <figcaption>Colored in Happy ColorPad</figcaption>
           </figure>
         </div>
-        <p class="subtext">An orange tabby looks up from a sunny path. In the drawing, that same upward glance becomes a reach for a star. Try the astronaut page on iPad, or pick a photo of your own pet and give it an adventure.</p>
-        <ul class="hero-cta">
-          <li><a href="../images/cat-astronaut-coloring-page.png" download>Download the free line art (PNG)</a></li>
-          <li><a href="#make-your-own">Make a coloring page from your photo</a></li>
-        </ul>
       </header>
 
       <section id="try-the-page">
@@ -63,28 +68,22 @@
 
       <section id="make-your-own">
         <h2>Make a coloring page from your own photo</h2>
-        <p>Use an AI image generator that can create a new drawing from a reference photo, such as <a href="https://chatgpt.com/">ChatGPT</a> or <a href="https://gemini.google.com/">Google Gemini</a>.</p>
-        <ol>
-          <li>Upload a photo that shows the pose or expression you’d like to keep.</li>
-          <li>Copy this example prompt and change the scene to suit your pet. <q>Turn this photo into a black-and-white coloring page. Keep my cat’s markings and draw it reaching for a star in a spacesuit. Use bold outlines, large closed shapes, and a plain white background.</q></li>
-          <li>Zoom in on the result. Check where two outlines should join, such as where the helmet meets the suit. If you see a gap, ask the tool to close it so the areas are easier to fill.</li>
-        </ol>
+        <p>Upload a photo that shows the pose or expression you’d like to keep. Use an AI image generator that accepts a reference photo, such as <a href="https://chatgpt.com/">ChatGPT</a> or <a href="https://gemini.google.com/">Google Gemini</a>.</p>
+        <p>Copy the prompt and replace the two bracketed phrases with a detail that makes your pet recognizable and an action you’d like to draw.</p>
+        <div class="guide-prompt">
+          <p id="photo-prompt">Turn this photo into a black-and-white coloring page. Keep [my cat’s tabby stripes and upward glance]. Show my pet [reaching for a star in a spacesuit]. Use bold outlines, large closed shapes, and a plain white background.</p>
+          <button class="guide-copy-button" type="button" id="copy-photo-prompt" hidden>Copy prompt</button>
+          <span class="guide-copy-status" id="photo-prompt-status" role="status"></span>
+        </div>
+        <p>Zoom in on the result. Check where two outlines should join, such as where the helmet meets the suit. If you see a gap, ask the generator to close it so the areas are easier to fill.</p>
         <p>Once you have a drawing you like, <a href="#save-to-photos">put it in Photos</a>.</p>
       </section>
 
       <section id="save-to-photos">
         <h2>Put the line art in Photos</h2>
-        <div class="guide-practice">
-          <div>
-            <p>Download the astronaut PNG in Safari and tap <strong>Download</strong> when asked. Open the PNG from <strong>Downloads</strong> in Files, then tap <strong>Share</strong> and <strong>Save Image</strong> to add it to Photos.</p>
-            <p>For your own drawing, save it from the image tool. If it lands in Files, use the same share steps.</p>
-            <p>Already have the drawing in Photos? <a href="#import-and-color">Go to the coloring steps</a>.</p>
-          </div>
-          <figure>
-            <img class="guide-image" src="../images/cat-astronaut-coloring-page.png" width="1254" height="1254" loading="lazy" alt="Black-and-white drawing of a kitten in a spacesuit reaching for a star, with Earth and a rocket overhead.">
-            <figcaption>AI-generated line art</figcaption>
-          </figure>
-        </div>
+        <p>Download the astronaut PNG in Safari and tap <strong>Download</strong> when asked. Open the PNG from <strong>Downloads</strong> in Files, then tap <strong>Share</strong> and <strong>Save Image</strong> to add it to Photos.</p>
+        <p>For your own drawing, save it from the image tool. If it lands in Files, use the same share steps.</p>
+        <p>Already have the drawing in Photos? <a href="#import-and-color">Go to the coloring steps</a>.</p>
       </section>
 
       <section id="import-and-color">

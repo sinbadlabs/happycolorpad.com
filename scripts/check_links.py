@@ -36,10 +36,10 @@ BRIDGE_PRACTICE_PNG = GUIDE_IMAGES / "stone-bridge-coloring-page.png"
 SKY_COMPARISON_IMAGES = ("bunny-medium-sky.webp", "bunny-light-sky.webp")
 REQUIRED_GUIDE_IMAGES = {
     IMPORT_GUIDE: {
-        None: (
-            "bunny-coloring-page.webp",
-            "ipad-bunny-canvas.webp",
+        None: ("bunny-coloring-page.webp", "ipad-bunny-canvas.webp"),
+        "import-and-color": (
             "ipad-photos-picker.webp",
+            "ipad-bunny-import.webp",
             "ipad-bunny-saved.webp",
         ),
     },
@@ -49,8 +49,7 @@ REQUIRED_GUIDE_IMAGES = {
         None: ("ipad-bunny-light-sky.webp",),
     },
     ASTRONAUT_GUIDE: {
-        "cat-astronaut-hero": ("cat-astronaut-reference.webp", "ipad-cat-astronaut-colored.webp"),
-        "save-to-photos": (ASTRONAUT_PRACTICE_PNG.name,),
+        "cat-astronaut-hero": ("cat-astronaut-reference.webp", ASTRONAUT_PRACTICE_PNG.name, "ipad-cat-astronaut-colored.webp"),
         "import-and-color": ("ipad-cat-astronaut-import.webp", "ipad-cat-astronaut-colored.webp"),
     },
     PLANT_GUIDE: {
@@ -77,7 +76,7 @@ REQUIRED_GUIDE_LINKS = {
     (HOME, "links"): (GUIDE_INDEX,),
     (SUPPORT, "import-a-coloring-page"): (IMPORT_GUIDE,),
     (GUIDE_INDEX, None): (HOME, SUPPORT),
-    (IMPORT_GUIDE, None): (GUIDE_INDEX, FOCUS_GUIDE, HOME, SUPPORT),
+    (IMPORT_GUIDE, None): (GUIDE_INDEX, FOCUS_GUIDE, BRIDGE_GUIDE, HOME, SUPPORT),
     (FOCUS_GUIDE, None): (GUIDE_INDEX, IMPORT_GUIDE, HOME, SUPPORT),
     (ASTRONAUT_GUIDE, None): (GUIDE_INDEX, IMPORT_GUIDE, HOME, SUPPORT),
     (PLANT_GUIDE, None): (GUIDE_INDEX, IMPORT_GUIDE, HOME, SUPPORT),
