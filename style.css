@@ -348,6 +348,32 @@ main:not(.site-shell):not(.product-shell) section {
   font-size: clamp(1.35rem, 3vw, 1.65rem);
 }
 
+.release-history {
+  border-bottom: 1px solid var(--line);
+}
+
+.release-entry {
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.release-entry h2 {
+  margin: 0 0 0.45rem;
+  font-family: var(--display);
+  font-size: clamp(1.25rem, 3vw, 1.55rem);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.release-entry ul {
+  margin: 0;
+  padding-inline-start: 1.25em;
+}
+
+.release-entry li + li {
+  margin-top: 0.3rem;
+}
+
 .legal-meta {
   color: var(--muted);
   font-size: 0.85rem;
