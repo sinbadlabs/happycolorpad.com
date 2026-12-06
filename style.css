@@ -358,11 +358,18 @@ main:not(.site-shell):not(.product-shell) section {
 }
 
 .release-entry h2 {
-  margin: 0 0 0.45rem;
+  margin: 0;
   font-family: var(--display);
   font-size: clamp(1.25rem, 3vw, 1.55rem);
   line-height: 1.25;
   letter-spacing: -0.02em;
+}
+
+.release-entry time {
+  display: block;
+  margin: 0.2rem 0 0.65rem;
+  color: var(--muted);
+  font-size: 0.85rem;
 }
 
 .release-entry ul {

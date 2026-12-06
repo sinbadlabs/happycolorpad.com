@@ -3,10 +3,13 @@
 
 from __future__ import annotations
 
+import argparse
 import re
 import sys
 from collections import Counter
 from collections.abc import Iterator
+from dataclasses import dataclass, field
+from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
 from unicodedata import normalize
@@ -20,6 +23,7 @@ SITEMAP_NAMESPACE = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 URL_PATH_DELIMITERS = "/!$&'()*+,;=:@"
 EXTERNAL_SCHEMES = {"data", "http", "https", "mailto", "tel"}
 HOME = ROOT / "index.html"
+WHATS_NEW = ROOT / "whats-new/index.html"
 SUPPORT = ROOT / "support/index.html"
 GUIDES = ROOT / "guides"
 GUIDE_INDEX = GUIDES / "index.html"
@@ -83,6 +87,7 @@ REQUIRED_GUIDE_LINKS = {
     (BRIDGE_GUIDE, None): (GUIDE_INDEX, IMPORT_GUIDE, HOME, SUPPORT),
 }
 CONTENT_CONTAINERS = {"article", "footer", "header", "nav", "section"}
+RELEASE_HEADING = re.compile(r"Version ([0-9]+)\.([0-9]+)\.([0-9]+)")
 
 
 def srcset_urls(value: str) -> Iterator[str]:
@@ -104,7 +109,7 @@ class PageParser(HTMLParser):
     def __init__(self) -> None:
         super().__init__()
         self.references: list[str] = []
-        self.ids: set[str] = set()
+        self.ids: Counter[str] = Counter()
         self.h1_count = 0
         self.in_title = False
         self.title_parts: list[str] = []
@@ -125,7 +130,7 @@ class PageParser(HTMLParser):
         attributes = dict(attrs)
         element_id = attributes.get("id")
         if element_id:
-            self.ids.add(element_id)
+            self.ids[element_id] += 1
         if tag in CONTENT_CONTAINERS:
             self.containers.append((tag, element_id))
 
@@ -188,6 +193,69 @@ class PageParser(HTMLParser):
             self.title_parts.append(data)
 
 
+@dataclass
+class ReleaseEntry:
+    anchor: str
+    headings: list[str] = field(default_factory=list)
+    permalinks: list[str] = field(default_factory=list)
+    dates: list[tuple[str, str]] = field(default_factory=list)
+    notes: list[str] = field(default_factory=list)
+
+
+class ReleasePageParser(PageParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.entries: list[ReleaseEntry] = []
+        self.entry: ReleaseEntry | None = None
+        self.text_tag: str | None = None
+        self.text_parts: list[str] = []
+        self.date_attribute = ""
+        self.in_notes = False
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        super().handle_starttag(tag, attrs)
+        attributes = dict(attrs)
+        if tag == "article" and "release-entry" in (attributes.get("class") or "").split():
+            self.entry = ReleaseEntry(attributes.get("id") or "")
+            self.entries.append(self.entry)
+        if self.entry is None:
+            return
+        if tag in {"h2", "time"} or (tag == "li" and self.in_notes):
+            self.text_tag = tag
+            self.text_parts.clear()
+        if tag == "time":
+            self.date_attribute = attributes.get("datetime") or ""
+        elif tag == "a" and self.text_tag == "h2":
+            self.entry.permalinks.append(attributes.get("href") or "")
+        elif tag == "ul":
+            self.in_notes = True
+
+    def handle_endtag(self, tag: str) -> None:
+        super().handle_endtag(tag)
+        if self.entry is None:
+            return
+        if tag == self.text_tag:
+            value = " ".join("".join(self.text_parts).split())
+            if tag == "h2":
+                self.entry.headings.append(value)
+            elif tag == "time":
+                self.entry.dates.append((self.date_attribute, value))
+            elif tag == "li":
+                self.entry.notes.append(value)
+            self.text_tag = None
+        if tag == "ul":
+            self.in_notes = False
+        elif tag == "article":
+            self.entry = None
+            self.text_tag = None
+            self.in_notes = False
+
+    def handle_data(self, data: str) -> None:
+        super().handle_data(data)
+        if self.text_tag is not None:
+            self.text_parts.append(data)
+
+
 def local_target(source: Path, reference: str) -> tuple[Path, str] | None:
     parsed = urlparse(reference)
     if parsed.scheme in EXTERNAL_SCHEMES or reference.startswith("//"):
@@ -207,7 +275,7 @@ def local_target(source: Path, reference: str) -> tuple[Path, str] | None:
 
 
 def parse_page(path: Path) -> PageParser:
-    parser = PageParser()
+    parser = ReleasePageParser() if path == WHATS_NEW else PageParser()
     parser.feed(path.read_text(encoding="utf-8"))
     return parser
 
@@ -327,7 +395,68 @@ def validate_guides(parsed_pages: dict[Path, PageParser], errors: list[str]) -> 
                 errors.append(f"{location}: missing link to {target.relative_to(ROOT)}")
 
 
+def validate_releases(
+    parsed_pages: dict[Path, PageParser],
+    errors: list[str],
+    expected_version: str | None,
+) -> None:
+    label = WHATS_NEW.relative_to(ROOT)
+    parser = parsed_pages.get(WHATS_NEW)
+    if not isinstance(parser, ReleasePageParser) or not parser.entries:
+        errors.append(f"{label}: expected at least one release entry")
+        return
+
+    home = parsed_pages.get(HOME)
+    footer_links = home.links_by_container.get("links", []) if home else []
+    if (WHATS_NEW, "") not in {local_target(HOME, href) for href in footer_links}:
+        errors.append(f"index.html#links: missing link to {label}")
+
+    versions = []
+    release_order = []
+    for entry in parser.entries:
+        location = f"{label}#{entry.anchor}" if entry.anchor else str(label)
+        heading = RELEASE_HEADING.fullmatch(entry.headings[0]) if len(entry.headings) == 1 else None
+        if heading is None:
+            errors.append(f"{location}: expected one Version X.Y.Z heading")
+            continue
+        version_parts = heading.groups()
+        version = ".".join(version_parts)
+        versions.append(version)
+        anchor = "v" + "-".join(version_parts)
+        if entry.anchor != anchor or entry.permalinks != [f"#{anchor}"]:
+            errors.append(f"{location}: expected anchor and heading permalink #{anchor}")
+        if parser.ids[anchor] > 1:
+            errors.append(f"{location}: duplicate release anchor #{anchor}")
+        if not entry.notes or not all(entry.notes):
+            errors.append(f"{location}: expected a list of nonempty release notes")
+        if len(entry.dates) != 1:
+            errors.append(f"{location}: expected one release date")
+            continue
+        date_value, display_date = entry.dates[0]
+        try:
+            published = date.fromisoformat(date_value)
+        except ValueError:
+            errors.append(f"{location}: invalid release date {date_value!r}")
+            continue
+        if date_value != published.isoformat() or display_date != f"{published:%B} {published.day}, {published.year}":
+            errors.append(f"{location}: release date must use YYYY-MM-DD and display Month D, YYYY")
+        release_order.append((published, tuple(map(int, version_parts))))
+
+    if len(versions) != len(set(versions)):
+        errors.append(f"{label}: duplicate release version")
+    if release_order != sorted(release_order, reverse=True):
+        errors.append(f"{label}: list releases newest first")
+    if expected_version is not None and versions[:1] != [expected_version]:
+        errors.append(f"{label}: expected latest release {expected_version}")
+
+
 def main() -> int:
+    arguments = argparse.ArgumentParser(description=__doc__)
+    arguments.add_argument(
+        "--expected-release-version",
+        help="Check that the first What’s New entry matches the release being shipped (X.Y.Z).",
+    )
+    options = arguments.parse_args()
     pages = sorted(
         path
         for path in ROOT.rglob("*.html")
@@ -361,6 +490,7 @@ def main() -> int:
                     errors.append(f"{label}: {reference!r} points to missing fragment")
 
     validate_guides(parsed_pages, errors)
+    validate_releases(parsed_pages, errors, options.expected_release_version)
     validate_sitemap(parsed_pages, errors)
 
     if errors:
@@ -369,7 +499,7 @@ def main() -> int:
             print(f"- {error}")
         return 1
 
-    print(f"Validated {len(pages)} HTML pages: links, structure, guide checks, and sitemap are OK.")
+    print(f"Validated {len(pages)} HTML pages: links, structure, guides, release notes, and sitemap are OK.")
     return 0
 
 

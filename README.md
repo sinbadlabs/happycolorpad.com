@@ -8,9 +8,15 @@ From the repository root, run `python3 -m http.server 8000 --bind 127.0.0.1` and
 
 Maintain `sitemap.xml` alongside the canonical pages. New guides belong under `guides/<slug>/` and should be linked from the guide directory and listed in the sitemap.
 
-Run `python3 scripts/check_links.py` from the repository root. GitHub Actions runs the same check for local links and fragments, canonical URLs and the sitemap, and required guide images and practice downloads.
+Run `python3 scripts/check_links.py` from the repository root. GitHub Actions runs the same check for local links and fragments, canonical URLs and the sitemap, required guide assets, and the What’s New page.
 
 The download buttons use the [official Happy ColorPad campaign link](https://apps.apple.com/app/apple-store/id6768400422?pt=128888196&ct=happycolorpad.com&mt=8) generated in App Store Connect. The home page also includes the Smart App Banner for Safari.
+
+## What’s New
+
+Add the newest entry at the top of [whats-new/index.html](whats-new/index.html), using the current first entry as the template. Give each entry a self-linked version heading, a stable anchor such as `#v1-2-3`, a visible release date in a `<time>` element, and a short list of changes people can notice. Use the UTC date of Apple’s public release timestamp. For an older release, use the verified date in the US App Store version history when the timestamp is unavailable. Link to a guide or support answer when it helps the reader act. Give screenshots descriptive alt text and use them when they clarify a change.
+
+For a release, run `python3 scripts/check_links.py --expected-release-version 1.2.3` with the version being shipped. Preview the entry at phone, iPad, and desktop widths. After GitHub Pages deploys, open What’s New from the home page footer and compare the live date, text, version link, and any linked material with the approved draft. Record the site commit and verification in the App release record. [App release workflow](https://github.com/sinbadlabs/colorpad/blob/main/docs/app-store/localizations/README.md#website-whats-new)
 
 ## Website feedback
 
