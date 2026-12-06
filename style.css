@@ -388,19 +388,34 @@ main:not(.site-shell):not(.product-shell) section {
 body > footer:not(.brand-footer) {
   width: min(100% - 2.5rem, 42rem);
   margin: 0 auto;
-  padding: 0 0 2.5rem;
+  padding: 1.4rem 0 2.5rem;
+  border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: 0.82rem;
 }
 
-.product-page > footer:not(.brand-footer) {
+body:where(.product-page) > footer:not(.brand-footer) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.2rem 1.5rem;
   width: min(100% - 2.5rem, 76rem);
+  padding: 0.5rem 0 1.5rem;
+}
+
+.product-page > footer .product-nav {
+  row-gap: 0;
+}
+
+.product-page > footer .product-nav a {
+  display: inline-flex;
+  min-height: 2.6rem;
+  align-items: center;
 }
 
 body > footer:not(.brand-footer) p {
   margin: 0;
-  padding-top: 1.4rem;
-  border-top: 1px solid var(--line);
 }
 
 /* Reusable editorial elements */
@@ -541,7 +556,7 @@ body > footer:not(.brand-footer) p {
 .product-shell {
   width: min(100% - 2.5rem, 76rem);
   margin: 0 auto;
-  padding: clamp(1.6rem, 5vw, 4.5rem) 0 clamp(3rem, 7vw, 5rem);
+  padding: clamp(1.6rem, 5vw, 4.5rem) 0 0;
 }
 
 .product-hero {
@@ -745,7 +760,7 @@ body > footer:not(.brand-footer) p {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 1.25rem;
-  margin-bottom: clamp(2.25rem, 5vw, 4rem);
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
   padding: clamp(1.75rem, 4vw, 3.5rem);
   border-radius: clamp(1.65rem, 4vw, 3rem);
   background: var(--coral);
@@ -766,20 +781,6 @@ body > footer:not(.brand-footer) p {
   border-color: #fff;
   background: #fff;
   color: var(--ink);
-}
-
-.product-links-section {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--line);
-}
-
-.product-links-section h2 {
-  margin: 0;
-  font-family: var(--display);
-  font-size: 1rem;
 }
 
 /* Coloring guides */
@@ -1049,11 +1050,6 @@ body > footer:not(.brand-footer) p {
   .download-panel {
     padding: 1.75rem 1.25rem;
     border-radius: 1.65rem;
-  }
-
-  .product-links-section {
-    align-items: flex-start;
-    flex-direction: column;
   }
 
   .guide-practice,

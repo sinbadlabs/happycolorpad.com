@@ -82,7 +82,7 @@ REQUIRED_GUIDE_LINKS = {
     (PLANT_GUIDE, None): (GUIDE_INDEX, IMPORT_GUIDE, HOME, SUPPORT),
     (BRIDGE_GUIDE, None): (GUIDE_INDEX, IMPORT_GUIDE, HOME, SUPPORT),
 }
-CONTENT_CONTAINERS = {"article", "header", "nav", "section"}
+CONTENT_CONTAINERS = {"article", "footer", "header", "nav", "section"}
 
 
 def srcset_urls(value: str) -> Iterator[str]:
