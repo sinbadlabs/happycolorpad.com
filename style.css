@@ -14,6 +14,15 @@
   --body: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
+.product-page,
+.colorpad-page {
+  /* ColorPad's light interface and drawing palette. */
+  --paper: #fffcf4;
+  --ink: #121317;
+  --rose: #ff76b7;
+  --rose-tint: color-mix(in srgb, var(--rose) 48%, var(--paper));
+}
+
 *,
 *::before,
 *::after {
@@ -225,6 +234,19 @@ main:not(.site-shell):not(.product-shell) section {
 
 .primary-cta:hover:not(:focus-visible) {
   box-shadow: 0 0.65rem 1.5rem rgba(36, 34, 31, 0.16);
+}
+
+.primary-cta-accent,
+.primary-cta-accent:hover {
+  max-width: 100%;
+  border-color: #a15c79;
+  background: var(--rose-tint);
+  color: var(--ink);
+  text-align: center;
+}
+
+.primary-cta-accent:hover {
+  background: color-mix(in srgb, var(--rose) 60%, var(--paper));
 }
 
 .support-topics {
@@ -555,23 +577,7 @@ body > footer:not(.brand-footer) p {
 /* Happy ColorPad */
 
 .product-page {
-  /* ColorPad's light interface and drawing palette. */
-  --paper: #fffcf4;
-  --ink: #121317;
-  --rose: #ff76b7;
-  --rose-tint: color-mix(in srgb, var(--rose) 48%, var(--paper));
   --lilac: #a78bfa;
-}
-
-.product-page .primary-cta {
-  max-width: 100%;
-  border-color: #a15c79;
-  background: var(--rose-tint);
-  color: var(--ink);
-}
-
-.product-page .primary-cta:hover {
-  background: color-mix(in srgb, var(--rose) 60%, var(--paper));
 }
 
 .product-shell {
@@ -988,17 +994,6 @@ body > footer:not(.brand-footer) p {
 
   .guide-astronaut .guide-screenshot {
     width: min(100%, 18rem);
-  }
-
-  .primary-cta.guide-store-link {
-    display: inline;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: #000;
-    text-decoration: underline;
-    box-shadow: none;
-    transform: none;
   }
 }
 
