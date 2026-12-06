@@ -31,7 +31,7 @@ The CSS palette also records the approved berry tones for links and keyboard foc
 ## Usage
 
 - Start with warm paper and dark ink. Keep berry on the wordmark, priority actions, and links where a visible cue serves a purpose. Reserve broad pale fills for sections and keep their saturation low alongside the artwork.
-- Pair blush action fills with dark ink. Keep the dark boundary, distinct hover and pressed fills, and the offset keyboard outline. Keep text links underlined in reading areas and retain the current-page cue in navigation.
+- Pair blush action fills with dark ink. Keep the dark boundary, distinct hover and pressed fills, and the offset keyboard outline. Keep text links underlined in reading areas. In the header, the current page keeps a solid underline while other navigation links use a dotted underline on hover.
 - Use `--color-divider` for separators that supplement spacing. Use `--color-control-border` where a visible boundary helps identify a control. Pair visual feedback with the existing text messages.
 - Keep line art, finished artwork, photos, app screenshots, drawing swatches, and third-party components in their own color spaces and roles. Apply site colors to surrounding surfaces, framing, copy, and controls.
 - For Logo, App Store, short video, and other brand work, use deep berry, blush, and warm paper as reference anchors. Check each composition and its applicable contrast in its own context. Issue #57 owns decisions about reusable marks and brand assets.
@@ -44,14 +44,14 @@ Check ordinary text at 4.5:1, large text at 3:1, and visual cues necessary to id
 
 ### Reproduce the website checks
 
-The checks use a temporary local preview with the same HTML and assets for both sides of this color-only change. They compare the pre-migration stylesheet at `2d4b785` with the current stylesheet. The script creates before and after screenshots, an axe and computed-style report, and an experiment that changes one palette value in the temporary stylesheet and checks that restoring it restores the measured colors.
+The checks use a temporary local preview with the same HTML and assets for both sides of the color change. They compare the pre-migration stylesheet at `2d4b785` with the current stylesheet. The script checks for fixed colors outside the palette, including named colors inside `color-mix()`, and for distinct navigation states in normal and forced colors. It produces before and after screenshots, an axe and computed-style report, and a temporary palette change that tests propagation and restoration.
 
 Run from the website repository. The packages are installed in a temporary directory. On systems with a different Chrome location, set `CHROME_PATH` to the executable.
 
 ```sh
 color_review_tools="${TMPDIR:-/tmp}/colorpad-brand-review-tools"
 npm install --prefix "$color_review_tools" --no-audit --no-fund \
-  playwright-core@1.65.1 axe-core@4.13.0 postcss@8.5.23 lighthouse@13.7.0
+  playwright-core@1.65.1 axe-core@4.13.0 postcss@8.5.23 css-tree@3.1.0 lighthouse@13.7.0
 python3 scripts/check_links.py
 NODE_PATH="$color_review_tools/node_modules" node scripts/verify-brand-colors.cjs
 NODE_PATH="$color_review_tools/node_modules" \

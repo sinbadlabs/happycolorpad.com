@@ -9,6 +9,7 @@ const { promisify } = require('node:util');
 const { chromium } = require('playwright-core');
 const axe = require('axe-core');
 const postcss = require('postcss');
+const cssTree = require('css-tree');
 
 const repo = path.resolve(__dirname, '..');
 const output = path.resolve(process.env.COLOR_REVIEW_DIR || path.join(repo, '_site/brand-color-final'));
@@ -32,6 +33,22 @@ const contentTypes = {
   '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png',
 };
 
+function hasLiteralColor(property, value) {
+  const parsed = cssTree.parse(value, { context: 'value', parseCustomProperty: true });
+  const colorProperty = /^(?:--|(?:-webkit-)?(?:background|border|outline|column-rule|box-shadow|text-shadow|text-decoration|text-emphasis|text-stroke|fill|stroke|filter|backdrop-filter|mask)(?:-|$))|color$/i.test(property);
+  const colorFunction = cssTree.find(parsed, node => node.type === 'Function' &&
+    /(?:^color-mix$|gradient$)/i.test(cssTree.ident.decode(node.name)));
+  return Boolean(cssTree.find(parsed, node => {
+    if (node.type === 'Hash') return /^(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(node.value);
+    if (node.type === 'Function') {
+      return /^(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|device-cmyk)$/i.test(cssTree.ident.decode(node.name));
+    }
+    if ((!colorProperty && !colorFunction) || node.type !== 'Identifier') return false;
+    const name = cssTree.ident.decode(node.name).toLowerCase();
+    return name !== 'transparent' && Boolean(cssTree.lexer.matchType('named-color', { ...node, name }).matched);
+  }));
+}
+
 function verifyCSS(css) {
   const definitions = new Map();
   const references = new Map();
@@ -47,7 +64,7 @@ function verifyCSS(css) {
       definitions.set(prop, value);
     }
 
-    if (/(?:#[0-9a-f]{3,8}\b|\b(?:rgb|hsl|hwb|lab|lch|oklab|oklch|color)\()/i.test(value)) {
+    if (hasLiteralColor(prop, value)) {
       assert(prop.startsWith('--palette-'), `Color literal outside the palette at ${where}`);
       assert(!primitives.has(value), `Duplicate palette value at ${where}`);
       primitives.add(value);
@@ -66,6 +83,35 @@ function verifyCSS(css) {
     colorLiterals, semanticTokens: [...definitions.keys()].filter(token => token.startsWith('--color-')).length,
     brandColor: definitions.get('--palette-berry'),
   };
+}
+
+function verifyLiteralColorCases(css) {
+  const rejected = [
+    'background: rebeccapurple',
+    'background: color-mix(in srgb, RED, white)',
+    'background: color-mix(in srgb, var(--color-surface), #fed)',
+    'background: color-mix(in srgb, var(--color-surface), rgb(20 30 40))',
+    'background: color-mix(in srgb, var(--color-surface), color-mix(in srgb, navy, transparent))',
+    'list-style-image: linear-gradient(color-mix(in srgb, red, white), var(--color-background))',
+    'background: var(--color-surface, red)',
+    'background: color-mix(in srgb, var(--color-surface, red), var(--color-background))',
+    String.raw`background: r\65 d`,
+  ];
+  const accepted = [
+    'background: color-mix(in srgb, var(--color-background), transparent)',
+    'color: currentColor',
+    'outline-color: Highlight',
+    'background: url(#fed)',
+    'animation-name: red',
+    'content: "red"',
+  ];
+  for (const declaration of rejected) {
+    assert.throws(() => verifyCSS(`${css}\n.fixture { ${declaration}; }`), /Color literal outside the palette/, declaration);
+  }
+  for (const declaration of accepted) {
+    assert.doesNotThrow(() => verifyCSS(`${css}\n.fixture { ${declaration}; }`), declaration);
+  }
+  return { rejected, accepted };
 }
 
 async function startPreview(stylesheet) {
@@ -255,6 +301,43 @@ async function capture(browser, origins, routes) {
   return records;
 }
 
+async function verifyNavigation(context, origin) {
+  const results = [];
+  for (const [route, forcedColors] of [['', 'none'], ['guides/', 'none'], ['support/', 'none'], ['', 'active']]) {
+    const page = await renderedPage(context, `${origin}/${route}`, origin);
+    await page.emulateMedia({ forcedColors });
+    const nav = page.locator('.site-nav');
+    const current = nav.locator('[aria-current="page"]');
+    const links = nav.locator('a:not([aria-current="page"])');
+    const styleOf = link => link.evaluate(element => {
+      const { color, textDecorationLine, textDecorationStyle, textDecorationThickness } = getComputedStyle(element);
+      return { color, line: textDecorationLine, style: textDecorationStyle, thickness: textDecorationThickness };
+    });
+    const currentStyle = await styleOf(current);
+    assert.equal(currentStyle.line, 'underline');
+    assert.equal(currentStyle.style, 'solid');
+    await current.hover();
+    assert.deepEqual(await styleOf(current), currentStyle);
+    for (const [index, link] of (await links.all()).entries()) {
+      await link.hover();
+      const hovered = await styleOf(link);
+      assert.deepEqual(await styleOf(current), currentStyle);
+      assert.equal(hovered.line, 'underline');
+      assert.equal(hovered.style, 'dotted');
+      if (forcedColors === 'none') assert.notEqual(hovered.color, currentStyle.color);
+      results.push({ route: '/' + route, forcedColors, current: await current.textContent(), currentStyle,
+        hovered: await link.textContent(), hoveredStyle: hovered });
+      if (!route && index === 0) {
+        const folder = path.join(output, 'screenshots/after/desktop');
+        await mkdir(folder, { recursive: true });
+        await page.locator('.site-header').screenshot({ path: path.join(folder, `home-navigation-hover-${forcedColors}.png`) });
+      }
+    }
+    await page.close();
+  }
+  return results;
+}
+
 async function verifyInteractions(browser, origin) {
   const context = await browser.newContext(screens.desktop);
   try {
@@ -345,7 +428,9 @@ async function verifyInteractions(browser, origin) {
     await keyboardFocus(support, probeSelector.textarea);
     const forced = (await inspect(support)).values.textarea.outline;
     assert(forced.includes('solid 2px'));
-    return { normal, hover, pressed, focus, copy, textarea, disabled, forced, copyPrompt: 'passed', mockedFeedback: 'failure and success passed' };
+    const navigation = await verifyNavigation(context, origin);
+    return { normal, hover, pressed, focus, copy, textarea, disabled, forced, navigation,
+      copyPrompt: 'passed', mockedFeedback: 'failure and success passed' };
   } finally {
     await context.close();
   }
@@ -433,6 +518,7 @@ async function lighthouseReport(origins) {
 async function main() {
   const approvedCSS = await readFile(path.join(repo, 'style.css'), 'utf8');
   const staticResults = verifyCSS(approvedCSS);
+  staticResults.literalColorCases = verifyLiteralColorCases(approvedCSS);
   const sitemap = await readFile(path.join(repo, 'sitemap.xml'), 'utf8');
   const routes = [...sitemap.matchAll(/<loc>https:\/\/www\.happycolorpad\.com\/([^<]*)<\/loc>/g)].map(([, route]) => [
     route.split('/').filter(Boolean).at(-1) || 'home', route,

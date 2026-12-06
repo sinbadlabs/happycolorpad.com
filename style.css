@@ -164,16 +164,16 @@ p:last-child {
 }
 
 .site-wordmark:hover,
-.site-nav a:hover,
 .site-nav [aria-current="page"] {
+  color: var(--color-link);
   text-decoration: underline;
   text-decoration-thickness: 2px;
 }
 
-.site-wordmark:hover,
-.site-nav a:hover,
-.site-nav [aria-current="page"] {
-  color: var(--color-link);
+.site-nav a:not([aria-current="page"]):hover {
+  color: var(--color-link-hover);
+  text-decoration: underline dotted;
+  text-decoration-thickness: 1px;
 }
 
 .site-shell [id],
