@@ -14,6 +14,10 @@ Edit [the site footer template](templates/site-footer.html.in) and run `python3 
 
 The download buttons use the [official Happy ColorPad campaign link](https://apps.apple.com/app/apple-store/id6768400422?pt=128888196&ct=happycolorpad.com&mt=8) generated in App Store Connect. The home page also includes the Smart App Banner for Safari.
 
+## Brand colors
+
+The website uses the shared color tokens in `style.css`. See the [brand palette and usage guidelines](docs/brand-colors.md) for roles and maintenance.
+
 ## What’s New
 
 Add the newest entry at the top of [whats-new/index.html](whats-new/index.html), using the current first entry as the template. Give each entry a self-linked version heading, a stable anchor such as `#v1-2-3`, a visible release date in a `<time>` element, and a short list of changes people can notice. Use the UTC date of Apple’s public release timestamp. For an older release, use the verified date in the US App Store version history when the timestamp is unavailable. Link to a guide or support answer when it helps the reader act. Give screenshots descriptive alt text and use them when they clarify a change.

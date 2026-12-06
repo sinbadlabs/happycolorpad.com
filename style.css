@@ -1,26 +1,53 @@
 :root {
-  --ink: #24221f;
-  --muted: #66615a;
-  --paper: #fbfaf6;
-  --cream: #f4ecdc;
-  --line: rgba(36, 34, 31, 0.14);
-  --yellow: #f1d37b;
-  --blue: #9bd5dc;
-  --focus: #145e68;
-  --mint: #b9dfcc;
-  --lavender: #d6c9ed;
+  /* Brand palette */
+  --palette-berry: #9b3857;
+  --palette-berry-700: #8b3050;
+  --palette-berry-750: #87294d;
+  --palette-berry-900: #682039;
+  --palette-blush-50: #fceff0;
+  --palette-blush-100: #f8d5de;
+  --palette-blush-200: #f4afc0;
+  --palette-blush-300: #ee96ad;
+  --palette-blush-400: #e985a2;
+  --palette-white: #fff;
+  --palette-paper: #fffcf4;
+  --palette-paper-100: #f6efe8;
+  --palette-paper-200: #f4ebdf;
+  --palette-mauve-50: #f3e8ec;
+  --palette-stone-200: #ded0c9;
+  --palette-stone-600: #927775;
+  --palette-ink-muted: #625456;
+  --palette-ink: #201a1c;
+
+  /* Colors used by the site */
+  --color-brand: var(--palette-berry);
+  --color-background: var(--palette-paper);
+  --color-surface: var(--palette-white);
+  --color-surface-muted: var(--palette-paper-100);
+  --color-surface-inset: var(--palette-paper-200);
+  --color-surface-brand: var(--palette-blush-50);
+  --color-brand-highlight: var(--palette-blush-100);
+  --color-art-backdrop: var(--palette-mauve-50);
+  --color-text: var(--palette-ink);
+  --color-text-muted: var(--palette-ink-muted);
+  --color-text-inverse: var(--palette-white);
+  --color-link: var(--palette-berry-700);
+  --color-link-hover: var(--palette-berry-900);
+  --color-divider: var(--palette-stone-200);
+  --color-control-border: var(--palette-stone-600);
+  --color-action: var(--palette-blush-200);
+  --color-action-hover: var(--palette-blush-300);
+  --color-action-active: var(--palette-blush-400);
+  --color-action-border: var(--color-brand);
+  --color-on-action: var(--color-text);
+  --color-focus: var(--palette-berry-750);
+  --color-focus-gap: var(--palette-white);
+  --color-feedback: var(--color-text-muted);
+  --color-shadow: color-mix(in srgb, var(--palette-ink) 16%, transparent);
+
   --radius: 1.5rem;
   --display: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", system-ui, sans-serif;
   --body: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-}
-
-.product-page,
-.colorpad-page {
-  /* ColorPad's light interface and drawing palette. */
-  --paper: #fffcf4;
-  --ink: #121317;
-  --rose: #ff76b7;
-  --rose-tint: color-mix(in srgb, var(--rose) 48%, var(--paper));
 }
 
 *,
@@ -37,8 +64,8 @@ html {
 
 body {
   margin: 0;
-  color: var(--ink);
-  background: var(--paper);
+  color: var(--color-text);
+  background: var(--color-background);
   font-family: var(--body);
   line-height: 1.65;
 }
@@ -55,36 +82,38 @@ img {
   z-index: 100;
   padding: 0.55rem 0.85rem;
   border-radius: 999px;
-  background: var(--ink);
-  color: #fff;
+  background: var(--color-text);
+  color: var(--color-text-inverse);
   transform: translateY(-200%);
 }
 
+.skip-link:is(:hover, :focus) {
+  color: var(--color-text-inverse);
+}
+
 .skip-link:focus {
-  color: #fff;
   transform: translateY(0);
 }
 
 a {
-  color: inherit;
+  color: var(--color-link);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
 
 a:hover {
-  color: #5c574f;
+  color: var(--color-link-hover);
 }
 
-a:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--focus);
-  border-radius: 3px;
+:is(a, button, textarea):focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--color-focus-gap);
 }
 
 @media (forced-colors: active) {
-  a:focus-visible {
-    outline: 2px solid Highlight;
-    outline-offset: 3px;
+  :is(a, button, textarea):focus-visible {
+    outline-color: Highlight;
   }
 }
 
@@ -105,7 +134,7 @@ p:last-child {
   width: min(100% - 2.5rem, 76rem);
   margin: 0 auto;
   padding: 0.65rem 0;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--color-divider);
 }
 
 .site-wordmark,
@@ -117,6 +146,7 @@ p:last-child {
 }
 
 .site-wordmark {
+  color: var(--color-brand);
   font-family: var(--display);
   font-weight: 800;
 }
@@ -129,6 +159,10 @@ p:last-child {
   font-weight: 650;
 }
 
+.site-nav a {
+  color: var(--color-text);
+}
+
 .site-wordmark:hover,
 .site-nav a:hover,
 .site-nav [aria-current="page"] {
@@ -136,8 +170,10 @@ p:last-child {
   text-decoration-thickness: 2px;
 }
 
+.site-wordmark:hover,
+.site-nav a:hover,
 .site-nav [aria-current="page"] {
-  color: var(--focus);
+  color: var(--color-link);
 }
 
 .site-shell [id],
@@ -178,7 +214,7 @@ main:not(.site-shell):not(.product-shell) section {
 
 .tagline {
   margin: 0 0 0.6rem;
-  color: var(--ink);
+  color: var(--color-text);
   font-family: var(--display);
   font-size: 1.25rem;
   font-weight: 650;
@@ -187,7 +223,7 @@ main:not(.site-shell):not(.product-shell) section {
 .subtext {
   max-width: 34rem;
   margin: 0;
-  color: var(--muted);
+  color: var(--color-text-muted);
 }
 
 .breadcrumb {
@@ -195,13 +231,9 @@ main:not(.site-shell):not(.product-shell) section {
   flex-wrap: wrap;
   gap: 0.35rem;
   margin-bottom: 3rem;
-  color: var(--muted);
+  color: var(--color-text-muted);
   font-size: 0.82rem;
   font-weight: 600;
-}
-
-.breadcrumb a {
-  color: #514d47;
 }
 
 .hero-cta {
@@ -215,10 +247,10 @@ main:not(.site-shell):not(.product-shell) section {
   justify-content: center;
   gap: 0.65rem;
   padding: 0.72rem 1.15rem;
-  border: 1px solid var(--ink);
+  border: 1px solid var(--color-action-border);
   border-radius: 999px;
-  background: var(--ink);
-  color: #fff;
+  background: var(--color-action);
+  color: var(--color-on-action);
   font-family: var(--display);
   font-size: 0.9rem;
   font-weight: 750;
@@ -226,27 +258,23 @@ main:not(.site-shell):not(.product-shell) section {
   transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
 }
 
-.primary-cta:hover {
-  color: #fff;
-  background: #3c3934;
+.primary-cta:where(:any-link, :enabled):hover {
+  color: var(--color-on-action);
+  background: var(--color-action-hover);
   transform: translateY(-2px);
 }
 
-.primary-cta:hover:not(:focus-visible) {
-  box-shadow: 0 0.65rem 1.5rem rgba(36, 34, 31, 0.16);
+.primary-cta:where(:any-link, :enabled):hover:not(:focus-visible) {
+  box-shadow: 0 0.65rem 1.5rem var(--color-shadow);
 }
 
-.primary-cta-accent,
-.primary-cta-accent:hover {
+.primary-cta:where(:any-link, :enabled):active {
+  background: var(--color-action-active);
+}
+
+.primary-cta-accent {
   max-width: 100%;
-  border-color: #a15c79;
-  background: var(--rose-tint);
-  color: var(--ink);
   text-align: center;
-}
-
-.primary-cta-accent:hover {
-  background: color-mix(in srgb, var(--rose) 60%, var(--paper));
 }
 
 .support-topics {
@@ -279,17 +307,12 @@ main:not(.site-shell):not(.product-shell) section {
   width: 100%;
   margin: 0.65rem 0 0.8rem;
   padding: 0.65rem 0.8rem;
-  border: 1px solid var(--muted);
+  border: 1px solid var(--color-control-border);
   border-radius: 0.65rem;
-  background: #fff;
-  color: var(--ink);
+  background: var(--color-surface);
+  color: var(--color-text);
   font: inherit;
   resize: vertical;
-}
-
-.feedback-form :is(textarea, button):focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 3px;
 }
 
 .feedback-form button:enabled {
@@ -297,10 +320,15 @@ main:not(.site-shell):not(.product-shell) section {
 }
 
 .feedback-form button:disabled {
-  border-color: var(--muted);
-  background: var(--muted);
-  box-shadow: none;
-  transform: none;
+  border-color: var(--color-control-border);
+  background: var(--color-surface-muted);
+  color: var(--color-text-muted);
+}
+
+#feedback-verification,
+#feedback-status,
+.guide-copy-status {
+  color: var(--color-feedback);
 }
 
 #feedback-verification:not(:empty) {
@@ -319,12 +347,12 @@ main:not(.site-shell):not(.product-shell) section {
 }
 
 .faq-list {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--color-divider);
 }
 
 .faq-item {
   padding: 1.4rem 0;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--color-divider);
 }
 
 .faq-item h4 {
@@ -335,7 +363,7 @@ main:not(.site-shell):not(.product-shell) section {
 }
 
 .faq-item p {
-  color: var(--muted);
+  color: var(--color-text-muted);
   font-size: 0.94rem;
 }
 
@@ -346,8 +374,7 @@ main:not(.site-shell):not(.product-shell) section {
 }
 
 .product-nav [aria-current="page"] {
-  color: var(--muted);
-  text-decoration: none;
+  color: var(--color-link);
 }
 
 .legal-page header {
@@ -372,12 +399,12 @@ main:not(.site-shell):not(.product-shell) section {
 }
 
 .release-history {
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--color-divider);
 }
 
 .release-entry {
   padding: 1.25rem 0;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--color-divider);
 }
 
 .release-entry h2 {
@@ -391,7 +418,7 @@ main:not(.site-shell):not(.product-shell) section {
 .release-entry time {
   display: block;
   margin: 0.2rem 0 0.65rem;
-  color: var(--muted);
+  color: var(--color-text-muted);
   font-size: 0.85rem;
 }
 
@@ -405,7 +432,7 @@ main:not(.site-shell):not(.product-shell) section {
 }
 
 .legal-meta {
-  color: var(--muted);
+  color: var(--color-text-muted);
   font-size: 0.85rem;
 }
 
@@ -424,8 +451,8 @@ main:not(.site-shell):not(.product-shell) section {
   width: min(100% - 2.5rem, 76rem);
   margin: 0 auto;
   padding: 0.5rem 0 1.5rem;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
+  border-top: 1px solid var(--color-divider);
+  color: var(--color-text-muted);
   font-size: 0.82rem;
 }
 
@@ -447,7 +474,7 @@ main:not(.site-shell):not(.product-shell) section {
 
 .eyebrow {
   margin: 0 0 1rem;
-  color: var(--muted);
+  color: var(--color-text-muted);
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.12em;
@@ -502,7 +529,7 @@ main:not(.site-shell):not(.product-shell) section {
 
 .brand-intro {
   margin: 0.5rem 0 0;
-  color: var(--muted);
+  color: var(--color-text-muted);
 }
 
 .product-spotlight {
@@ -511,7 +538,7 @@ main:not(.site-shell):not(.product-shell) section {
   gap: clamp(1.5rem, 4vw, 3.5rem);
   align-items: center;
   padding: clamp(1.75rem, 4vw, 3.25rem) 0 clamp(2.25rem, 5vw, 4rem);
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--color-divider);
 }
 
 .product-spotlight h2 {
@@ -525,7 +552,7 @@ main:not(.site-shell):not(.product-shell) section {
 .product-summary {
   max-width: 40ch;
   margin: 0.75rem 0 1.1rem;
-  color: var(--muted);
+  color: var(--color-text-muted);
 }
 
 .product-spotlight .button-row {
@@ -542,7 +569,7 @@ main:not(.site-shell):not(.product-shell) section {
 .product-spotlight-image {
   display: block;
   width: 100%;
-  border: 1px solid var(--line);
+  border: 1px solid var(--color-divider);
   border-radius: 1rem;
 }
 
@@ -553,7 +580,7 @@ main:not(.site-shell):not(.product-shell) section {
   align-items: end;
   gap: 0.5rem 1.5rem;
   padding: 1.25rem 0 1.75rem;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--color-divider);
 }
 
 .brand-footer h2 {
@@ -565,15 +592,11 @@ main:not(.site-shell):not(.product-shell) section {
 
 .brand-footer p {
   margin: 0;
-  color: var(--muted);
+  color: var(--color-text-muted);
   font-size: 0.78rem;
 }
 
 /* Happy ColorPad */
-
-.product-page {
-  --lilac: #a78bfa;
-}
 
 .product-shell {
   width: min(100% - 2.5rem, 76rem);
@@ -599,7 +622,7 @@ main:not(.site-shell):not(.product-shell) section {
 }
 
 .product-hero h1 span {
-  background: linear-gradient(transparent 72%, var(--rose-tint) 72% 96%, transparent 96%);
+  background: linear-gradient(transparent 72%, var(--color-brand-highlight) 72% 96%, transparent 96%);
 }
 
 .product-hero-tagline {
@@ -613,18 +636,18 @@ main:not(.site-shell):not(.product-shell) section {
 .product-hero-summary {
   max-width: 29rem;
   margin-bottom: 0.4rem;
-  color: var(--muted);
+  color: var(--color-text-muted);
 }
 
 .product-note {
   margin: 0 0 1.2rem;
-  color: var(--muted);
+  color: var(--color-text-muted);
   font-size: 0.9rem;
 }
 
 .store-link-note {
   margin: 0.5rem 0 0;
-  color: var(--muted);
+  color: var(--color-text-muted);
   font-size: 0.82rem;
   line-height: 1.45;
 }
@@ -645,7 +668,7 @@ main:not(.site-shell):not(.product-shell) section {
   z-index: -1;
   inset: 7% 3% 2% 0;
   border-radius: 51% 49% 46% 54% / 53% 49% 51% 47%;
-  background: color-mix(in srgb, var(--lilac) 18%, var(--paper));
+  background: var(--color-art-backdrop);
   transform: rotate(-7deg);
   content: "";
 }
@@ -656,17 +679,17 @@ main:not(.site-shell):not(.product-shell) section {
   width: 72%;
   aspect-ratio: 1;
   padding: clamp(6px, 0.85vw, 13px);
-  border: 1px solid #e3dccd;
+  border: 1px solid var(--color-divider);
   border-radius: 4px;
-  background: #fffdf7;
+  background: var(--color-surface);
   transform: rotate(-5deg);
-  box-shadow: 0 1.1rem 2rem rgba(77, 66, 45, 0.14);
+  box-shadow: 0 1.1rem 2rem var(--color-shadow);
 }
 
 .hero-art-paper {
   position: relative;
   height: 100%;
-  background: #fff;
+  background: var(--color-surface);
 }
 
 .hero-art-paper img {
@@ -686,15 +709,15 @@ main:not(.site-shell):not(.product-shell) section {
   inset: auto 2% 0 auto;
   display: block;
   width: 26%;
-  border: clamp(3px, 0.45vw, 6px) solid #302c27;
+  border: clamp(3px, 0.45vw, 6px) solid var(--color-text);
   border-radius: clamp(8px, 1.15vw, 17px);
   transform: rotate(7deg);
-  box-shadow: 0 0.7rem 1.3rem rgba(77, 66, 45, 0.22);
+  box-shadow: 0 0.7rem 1.3rem var(--color-shadow);
 }
 
 .editorial-section {
   padding: clamp(2rem, 5vw, 4rem) 0;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--color-divider);
 }
 
 .feature-list {
@@ -708,9 +731,9 @@ main:not(.site-shell):not(.product-shell) section {
   flex-direction: column;
   gap: 1rem;
   padding: clamp(1rem, 3vw, 2rem);
-  border: 1px solid var(--line);
+  border: 1px solid var(--color-divider);
   border-radius: var(--radius);
-  background: #f7f4ee;
+  background: var(--color-surface-muted);
 }
 
 .feature-card:first-child {
@@ -733,7 +756,7 @@ main:not(.site-shell):not(.product-shell) section {
 .feature-card p,
 .fact-item p {
   margin: 0;
-  color: var(--muted);
+  color: var(--color-text-muted);
   font-size: 0.95rem;
 }
 
@@ -742,9 +765,9 @@ main:not(.site-shell):not(.product-shell) section {
   width: 100%;
   height: auto;
   margin-top: auto;
-  border: 1px solid var(--line);
+  border: 1px solid var(--color-divider);
   border-radius: clamp(0.7rem, 2vw, 1.2rem);
-  background: var(--cream);
+  background: var(--color-surface-inset);
 }
 
 .feature-details {
@@ -754,17 +777,17 @@ main:not(.site-shell):not(.product-shell) section {
 .fact-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--color-divider);
 }
 
 .fact-item {
   padding: clamp(1rem, 3vw, 1.65rem) 0;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--color-divider);
 }
 
 .fact-item:nth-child(odd) {
   padding-right: clamp(1rem, 3vw, 2rem);
-  border-right: 1px solid var(--line);
+  border-right: 1px solid var(--color-divider);
 }
 
 .fact-item:nth-child(even) {
@@ -780,7 +803,7 @@ main:not(.site-shell):not(.product-shell) section {
   margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
   padding: clamp(1.75rem, 4vw, 3.5rem);
   border-radius: clamp(1.65rem, 4vw, 3rem);
-  background: color-mix(in srgb, var(--rose) 14%, var(--paper));
+  background: var(--color-surface-brand);
 }
 
 .download-panel h2 {
@@ -804,13 +827,13 @@ main:not(.site-shell):not(.product-shell) section {
 .guide-directory {
   margin: 0.65rem 0 0;
   padding: 0;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--color-divider);
   list-style: none;
 }
 
 .guide-directory li {
   padding: 1rem 0;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--color-divider);
 }
 
 .guide-directory-group h2,
@@ -831,7 +854,7 @@ main:not(.site-shell):not(.product-shell) section {
 }
 
 .guide-directory p {
-  color: var(--muted);
+  color: var(--color-text-muted);
 }
 
 .guide-article ul,
@@ -862,9 +885,9 @@ main:not(.site-shell):not(.product-shell) section {
 .guide-image {
   display: block;
   width: min(100%, 16rem);
-  border: 1px solid var(--line);
+  border: 1px solid var(--color-divider);
   border-radius: var(--radius);
-  background: #fff;
+  background: var(--color-surface);
 }
 
 .guide-screenshot {
@@ -894,34 +917,40 @@ main:not(.site-shell):not(.product-shell) section {
 
 .guide-photo-credit,
 .guide-copy-status {
-  color: var(--muted);
   font-size: 0.86rem;
   line-height: 1.4;
+}
+
+.guide-photo-credit {
+  color: var(--color-text-muted);
 }
 
 .guide-prompt {
   margin: 1rem 0;
   padding: 1rem 1.15rem;
-  border: 1px solid var(--line);
+  border: 1px solid var(--color-divider);
   border-radius: 1rem;
-  background: var(--cream);
+  background: var(--color-surface-inset);
 }
 
 .guide-copy-button {
   min-height: 2.5rem;
   padding: 0.35rem 0.85rem;
-  border: 1px solid var(--line);
+  border: 1px solid var(--color-control-border);
   border-radius: 999px;
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--color-background);
+  color: var(--color-text);
   font: inherit;
   font-weight: 650;
   cursor: pointer;
 }
 
-.guide-copy-button:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
+.guide-copy-button:hover {
+  background: var(--color-surface-inset);
+}
+
+.guide-copy-button:active {
+  background: var(--color-surface-muted);
 }
 
 .guide-copy-status:not(:empty) {
@@ -945,7 +974,7 @@ main:not(.site-shell):not(.product-shell) section {
 
 :is(.guide-comparison, .guide-practice) figcaption {
   margin-top: 0.45rem;
-  color: var(--muted);
+  color: var(--color-text-muted);
   font-size: 0.86rem;
   line-height: 1.35;
 }
@@ -960,7 +989,7 @@ main:not(.site-shell):not(.product-shell) section {
 
 .guide-footer {
   padding-top: 1.4rem;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--color-divider);
 }
 
 .guide-nav {
