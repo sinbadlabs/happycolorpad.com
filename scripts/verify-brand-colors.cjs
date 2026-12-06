@@ -261,20 +261,30 @@ async function verifyInteractions(browser, origin) {
     const home = await renderedPage(context, `${origin}/`, origin);
     assert.equal((await inspect(home)).values.heading.highlightContrast >= 3, true);
     const action = home.locator(probeSelector.cta).first();
-    const state = async () => {
-      // Give the website's background transition time to reach the new color.
-      await home.waitForTimeout(180);
+    const state = async token => {
+      // Wait for the transition to reach the resolved token, even on a busy browser.
+      await home.waitForFunction(({ selector, token }) => {
+        const target = document.querySelector(selector);
+        const style = getComputedStyle(target);
+        const expected = style.getPropertyValue(token).trim();
+        if (!CSS.supports('color', expected)) return false;
+        const context = document.createElement('canvas').getContext('2d');
+        context.fillStyle = style.backgroundColor;
+        const actual = context.fillStyle;
+        context.fillStyle = expected;
+        return context.fillStyle === actual;
+      }, { selector: probeSelector.cta, token }, { timeout: 5000 });
       return (await inspect(home)).values.cta;
     };
-    const normal = await state();
+    const normal = await state('--color-action');
     await action.hover();
-    const hover = await state();
+    const hover = await state('--color-action-hover');
     await home.mouse.down();
-    const pressed = await state();
+    const pressed = await state('--color-action-active');
     await home.mouse.move(1, 1);
     await home.mouse.up();
     await keyboardFocus(home, probeSelector.cta);
-    const focus = await state();
+    const focus = await state('--color-action');
     assert.equal(new Set([normal.background, hover.background, pressed.background]).size, 3);
     assert([normal, hover, pressed, focus].every(check => check.textContrast >= 4.5 && check.borderContrast >= 3));
     assert(focus.outline.includes('solid 2px') && focus.focusContrast >= 3);
