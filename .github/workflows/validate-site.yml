@@ -13,5 +13,5 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-      - name: Validate links, HTML, guides, release notes, and sitemap
+      - name: Validate links, HTML, site footers, guides, release notes, and sitemap
         run: python3 scripts/check_links.py

@@ -1,0 +1,10 @@
+<footer class="site-footer" id="links">
+  <nav class="product-nav" aria-label="Happy ColorPad footer">
+    <a href="{root}guides/">Guides</a>
+    <a href="{root}whats-new/">What’s New</a>
+    <a href="{root}support/">Support</a>
+    <a href="{root}privacy/">Privacy</a>
+    <a href="{root}terms/">Terms</a>
+  </nav>
+  <p>&copy; Sinbad Labs</p>
+</footer>

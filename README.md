@@ -8,7 +8,9 @@ From the repository root, run `python3 -m http.server 8000 --bind 127.0.0.1` and
 
 Maintain `sitemap.xml` alongside the canonical pages. New guides belong under `guides/<slug>/` and should be linked from the guide directory and listed in the sitemap.
 
-Run `python3 scripts/check_links.py` from the repository root. GitHub Actions runs the same check for local links and fragments, canonical URLs and the sitemap, required guide assets, and the What’s New page.
+Run `python3 scripts/check_links.py` from the repository root. GitHub Actions runs the same check for local links and fragments, canonical URLs and the sitemap, site footers, required guide assets and links, and the What’s New page.
+
+Edit [the site footer template](templates/site-footer.html.in) and run `python3 scripts/check_links.py --sync-footers` to update the static pages. For a new page, copy the generated footer block with both comments from an existing page and place it before `</body>`, then run the same command. Link prefixes are generated for each page’s directory depth.
 
 The download buttons use the [official Happy ColorPad campaign link](https://apps.apple.com/app/apple-store/id6768400422?pt=128888196&ct=happycolorpad.com&mt=8) generated in App Store Connect. The home page also includes the Smart App Banner for Safari.
 

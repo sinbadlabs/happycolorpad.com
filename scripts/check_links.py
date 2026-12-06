@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate local links, assets, fragments, and basic HTML page structure."""
+"""Validate local links, HTML structure, and the shared site footer."""
 
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ from dataclasses import dataclass, field
 from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
+from textwrap import indent
 from unicodedata import normalize
 from urllib.parse import quote, unquote, urlparse
 from xml.etree import ElementTree
@@ -23,6 +24,10 @@ SITEMAP_NAMESPACE = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 URL_PATH_DELIMITERS = "/!$&'()*+,;=:@"
 EXTERNAL_SCHEMES = {"data", "http", "https", "mailto", "tel"}
 HOME = ROOT / "index.html"
+NOT_FOUND = ROOT / "404.html"
+FOOTER_TEMPLATE = ROOT / "templates/site-footer.html.in"
+FOOTER_START = "  <!-- Begin generated site footer -->\n"
+FOOTER_END = "  <!-- End generated site footer -->\n"
 WHATS_NEW = ROOT / "whats-new/index.html"
 SUPPORT = ROOT / "support/index.html"
 GUIDES = ROOT / "guides"
@@ -80,13 +85,23 @@ REQUIRED_GUIDE_LINKS = {
     (HOME, "links"): (GUIDE_INDEX,),
     (SUPPORT, "import-a-coloring-page"): (IMPORT_GUIDE,),
     (GUIDE_INDEX, None): (HOME, SUPPORT),
-    (IMPORT_GUIDE, None): (GUIDE_INDEX, FOCUS_GUIDE, BRIDGE_GUIDE, HOME, SUPPORT),
+    (IMPORT_GUIDE, None): (GUIDE_INDEX, BRIDGE_GUIDE, HOME, SUPPORT),
+    (IMPORT_GUIDE, "guide-footer"): (FOCUS_GUIDE,),
     (FOCUS_GUIDE, None): (GUIDE_INDEX, IMPORT_GUIDE, HOME, SUPPORT),
-    (ASTRONAUT_GUIDE, None): (GUIDE_INDEX, IMPORT_GUIDE, HOME, SUPPORT),
+    (ASTRONAUT_GUIDE, None): (GUIDE_INDEX, HOME, SUPPORT),
+    (ASTRONAUT_GUIDE, "guide-footer"): (IMPORT_GUIDE,),
     (PLANT_GUIDE, None): (GUIDE_INDEX, IMPORT_GUIDE, HOME, SUPPORT),
-    (BRIDGE_GUIDE, None): (GUIDE_INDEX, IMPORT_GUIDE, HOME, SUPPORT),
+    (BRIDGE_GUIDE, None): (GUIDE_INDEX, HOME, SUPPORT),
+    (BRIDGE_GUIDE, "guide-footer"): (IMPORT_GUIDE,),
 }
-CONTENT_CONTAINERS = {"article", "footer", "header", "nav", "section"}
+REQUIRED_GUIDE_APP_STORE_LINKS = {
+    IMPORT_GUIDE: "guide-footer",
+    FOCUS_GUIDE: "try-it-in-colorpad",
+    ASTRONAUT_GUIDE: "guide-footer",
+    PLANT_GUIDE: "guide-footer",
+    BRIDGE_GUIDE: "guide-footer",
+}
+CONTENT_CONTAINERS = {"article", "aside", "footer", "header", "main", "nav", "section"}
 RELEASE_HEADING = re.compile(r"Version ([0-9]+)\.([0-9]+)\.([0-9]+)")
 
 
@@ -118,11 +133,12 @@ class PageParser(HTMLParser):
         self.canonical_urls: list[str | None] = []
         self.blocks_indexing = False
         self.meta_description: str | None = None
-        self.navigation_links: list[str] = []
+        self.links_outside_site_footer: list[str] = []
         self.download_links: list[str] = []
         self.download_links_by_container: dict[str, list[str]] = {}
         self.links_by_container: dict[str, list[str]] = {}
         self.containers: list[tuple[str, str | None]] = []
+        self.site_footer_ids: list[str | None] = []
         self.images: list[tuple[str | None, str | None]] = []
         self.image_sources_by_container: dict[str, list[str]] = {}
 
@@ -131,6 +147,8 @@ class PageParser(HTMLParser):
         element_id = attributes.get("id")
         if element_id:
             self.ids[element_id] += 1
+        if tag == "footer" and not self.containers:
+            self.site_footer_ids.append(element_id)
         if tag in CONTENT_CONTAINERS:
             self.containers.append((tag, element_id))
 
@@ -158,7 +176,8 @@ class PageParser(HTMLParser):
         elif tag == "a" and attributes.get("href"):
             href = attributes["href"]
             is_download = "download" in attributes
-            self.navigation_links.append(href)
+            if ("footer", "links") not in self.containers:
+                self.links_outside_site_footer.append(href)
             if is_download:
                 self.download_links.append(href)
             for _, container_id in self.containers:
@@ -274,10 +293,27 @@ def local_target(source: Path, reference: str) -> tuple[Path, str] | None:
     return target.resolve(), unquote(parsed.fragment)
 
 
-def parse_page(path: Path) -> PageParser:
+def parse_page(path: Path, html: str) -> PageParser:
     parser = ReleasePageParser() if path == WHATS_NEW else PageParser()
-    parser.feed(path.read_text(encoding="utf-8"))
+    parser.feed(html)
     return parser
+
+
+def render_site_footer(page: Path, html: str, template: str, errors: list[str]) -> str:
+    before, _, remainder = html.partition(FOOTER_START)
+    _, end, after = remainder.partition(FOOTER_END)
+    if (
+        html.count(FOOTER_START) != 1
+        or html.count(FOOTER_END) != 1
+        or not end
+        or not after.lstrip().startswith("</body>")
+    ):
+        errors.append(f"{page.relative_to(ROOT)}: expected one generated site footer block before </body>")
+        return html
+
+    root_prefix = "../" * len(page.relative_to(ROOT).parent.parts)
+    footer = indent(template.replace("{root}", root_prefix), "  ")
+    return f"{before}{FOOTER_START}{footer}\n{FOOTER_END}{after}"
 
 
 def public_url(page: Path) -> str:
@@ -373,6 +409,17 @@ def validate_guides(parsed_pages: dict[Path, PageParser], errors: list[str]) -> 
                 location = f"{label}#{container}" if container else str(label)
                 errors.append(f"{location}: missing download link for {required_download.name}")
 
+        app_store_container = REQUIRED_GUIDE_APP_STORE_LINKS.get(page)
+        if app_store_container:
+            urls = map(urlparse, parser.links_by_container.get(app_store_container, []))
+            if not any(
+                url.scheme == "https"
+                and url.netloc == "apps.apple.com"
+                and url.path.rstrip("/").endswith("/id6768400422")
+                for url in urls
+            ):
+                errors.append(f"{label}#{app_store_container}: missing Happy ColorPad App Store link")
+
     guide_pages = tuple(
         page for page, parser in parsed_pages.items()
         if GUIDES in page.parents and page != GUIDE_INDEX and not parser.blocks_indexing
@@ -385,7 +432,7 @@ def validate_guides(parsed_pages: dict[Path, PageParser], errors: list[str]) -> 
         if parser is None:
             errors.append(f"{label}: missing page with required guide links")
             continue
-        links = parser.links_by_container.get(container, []) if container else parser.navigation_links
+        links = parser.links_by_container.get(container, []) if container else parser.links_outside_site_footer
         destinations = {
             resolved[0] for link in links if (resolved := local_target(source, link))
         }
@@ -456,14 +503,38 @@ def main() -> int:
         "--expected-release-version",
         help="Check that the first What’s New entry matches the release being shipped (X.Y.Z).",
     )
+    arguments.add_argument(
+        "--sync-footers",
+        action="store_true",
+        help=f"Regenerate the site footer blocks from {FOOTER_TEMPLATE.relative_to(ROOT)}.",
+    )
     options = arguments.parse_args()
+    try:
+        footer_template = FOOTER_TEMPLATE.read_text(encoding="utf-8").strip()
+    except OSError as error:
+        arguments.exit(1, f"Could not read the site footer template: {error}\n")
+
     pages = sorted(
         path
         for path in ROOT.rglob("*.html")
         if not {".git", "node_modules", "_site"}.intersection(path.relative_to(ROOT).parts)
     )
-    parsed_pages = {page.resolve(): parse_page(page) for page in pages}
     errors: list[str] = []
+    parsed_pages: dict[Path, PageParser] = {}
+    updated_pages: dict[Path, str] = {}
+    for page in pages:
+        html = page.read_text(encoding="utf-8")
+        if page != NOT_FOUND:
+            rendered = render_site_footer(page, html, footer_template, errors)
+            if rendered != html:
+                if options.sync_footers:
+                    updated_pages[page] = html = rendered
+                else:
+                    errors.append(
+                        f"{page.relative_to(ROOT)}: site footer differs from the template. "
+                        "Run python3 scripts/check_links.py --sync-footers."
+                    )
+        parsed_pages[page.resolve()] = parse_page(page, html)
 
     for page, parser in parsed_pages.items():
         label = page.relative_to(ROOT)
@@ -475,6 +546,8 @@ def main() -> int:
             errors.append(f"{label}: missing viewport meta tag")
         if parser.h1_count != 1:
             errors.append(f"{label}: expected one h1, found {parser.h1_count}")
+        if page != NOT_FOUND and (parser.site_footer_ids != ["links"] or parser.ids["links"] != 1):
+            errors.append(f"{label}: expected exactly one site-level footer with id=\"links\"")
 
         for reference in parser.references:
             resolved = local_target(page, reference)
@@ -499,7 +572,12 @@ def main() -> int:
             print(f"- {error}")
         return 1
 
-    print(f"Validated {len(pages)} HTML pages: links, structure, guides, release notes, and sitemap are OK.")
+    for page, html in updated_pages.items():
+        page.write_text(html, encoding="utf-8")
+    if updated_pages:
+        print(f"Synced site footers in {len(updated_pages)} HTML pages.")
+
+    print(f"Validated {len(pages)} HTML pages: links, structure, site footers, guides, release notes, and sitemap are OK.")
     return 0
 
 

@@ -415,36 +415,31 @@ main:not(.site-shell):not(.product-shell) section {
   align-content: center;
 }
 
-body > footer:not(.brand-footer) {
-  width: min(100% - 2.5rem, 42rem);
-  margin: 0 auto;
-  padding: 1.4rem 0 2.5rem;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 0.82rem;
-}
-
-body:where(.product-page) > footer:not(.brand-footer) {
+.site-footer {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.2rem 1.5rem;
   width: min(100% - 2.5rem, 76rem);
+  margin: 0 auto;
   padding: 0.5rem 0 1.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.82rem;
 }
 
-.product-page > footer .product-nav {
+.site-footer .product-nav {
   row-gap: 0;
 }
 
-.product-page > footer .product-nav a {
+.site-footer .product-nav a {
   display: inline-flex;
   min-height: 2.6rem;
   align-items: center;
 }
 
-body > footer:not(.brand-footer) p {
+.site-footer p {
   margin: 0;
 }
 
@@ -1015,7 +1010,7 @@ body > footer:not(.brand-footer) p {
   .product-shell,
   .brand-footer,
   main:not(.site-shell):not(.product-shell),
-  body > footer:not(.brand-footer) {
+  .site-footer {
     width: min(100% - 2rem, 76rem);
   }
 
