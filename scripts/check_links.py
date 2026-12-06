@@ -37,11 +37,13 @@ FOCUS_GUIDE = GUIDES / "make-the-main-subject-stand-out/index.html"
 ASTRONAUT_GUIDE = GUIDES / "make-a-cat-astronaut-coloring-page/index.html"
 PLANT_GUIDE = GUIDES / "color-a-potted-plant/index.html"
 BRIDGE_GUIDE = GUIDES / "turn-a-landmark-photo-into-a-coloring-page/index.html"
+ORNAMENT_GUIDE = GUIDES / "make-a-christmas-ornament-coloring-page/index.html"
 GUIDE_IMAGES = GUIDES / "images"
 BUNNY_PRACTICE_PNG = GUIDE_IMAGES / "bunny-coloring-page.png"
 ASTRONAUT_PRACTICE_PNG = GUIDE_IMAGES / "cat-astronaut-coloring-page.png"
 PLANT_PRACTICE_PNG = GUIDE_IMAGES / "potted-plant-coloring-page.png"
 BRIDGE_PRACTICE_PNG = GUIDE_IMAGES / "stone-bridge-coloring-page.png"
+ORNAMENT_PRACTICE_PNG = GUIDE_IMAGES / "christmas-ornament-coloring-page.png"
 SKY_COMPARISON_IMAGES = ("bunny-medium-sky.webp", "bunny-light-sky.webp")
 REQUIRED_GUIDE_IMAGES = {
     IMPORT_GUIDE: {
@@ -71,6 +73,12 @@ REQUIRED_GUIDE_IMAGES = {
         "import-the-line-art": ("ipad-stone-bridge-import.webp",),
         "tap-to-fill": ("ipad-stone-bridge-fill.webp",),
     },
+    ORNAMENT_GUIDE: {
+        "ornament-hero": (ORNAMENT_PRACTICE_PNG.name, "christmas-ornament-colored.webp"),
+        "simplify-the-pattern": ("christmas-ornament-with-small-details.webp", ORNAMENT_PRACTICE_PNG.name),
+        "import-and-color": ("ipad-christmas-ornament-import.webp",),
+        "tap-to-fill": ("ipad-christmas-ornament-fill.webp",),
+    },
 }
 REQUIRED_GUIDE_DOWNLOADS = {
     IMPORT_GUIDE: {None: BUNNY_PRACTICE_PNG},
@@ -78,13 +86,14 @@ REQUIRED_GUIDE_DOWNLOADS = {
     ASTRONAUT_GUIDE: {"cat-astronaut-hero": ASTRONAUT_PRACTICE_PNG, "try-your-own": ASTRONAUT_PRACTICE_PNG},
     PLANT_GUIDE: {"plant-hero": PLANT_PRACTICE_PNG, "try-your-own": PLANT_PRACTICE_PNG},
     BRIDGE_GUIDE: {"bridge-hero": BRIDGE_PRACTICE_PNG},
+    ORNAMENT_GUIDE: {"ornament-hero": ORNAMENT_PRACTICE_PNG},
 }
 REQUIRED_GUIDE_LINKS = {
     (HOME, "coloring-guides"): (GUIDE_INDEX, IMPORT_GUIDE, ASTRONAUT_GUIDE),
     (HOME, "import-your-own-pictures"): (IMPORT_GUIDE,),
     (HOME, "links"): (GUIDE_INDEX,),
     (SUPPORT, "import-a-coloring-page"): (IMPORT_GUIDE,),
-    (GUIDE_INDEX, None): (HOME, SUPPORT),
+    (GUIDE_INDEX, None): (HOME, SUPPORT, ORNAMENT_GUIDE),
     (IMPORT_GUIDE, None): (GUIDE_INDEX, BRIDGE_GUIDE, HOME, SUPPORT),
     (IMPORT_GUIDE, "guide-footer"): (FOCUS_GUIDE,),
     (FOCUS_GUIDE, None): (GUIDE_INDEX, IMPORT_GUIDE, HOME, SUPPORT),
@@ -93,6 +102,8 @@ REQUIRED_GUIDE_LINKS = {
     (PLANT_GUIDE, None): (GUIDE_INDEX, IMPORT_GUIDE, HOME, SUPPORT),
     (BRIDGE_GUIDE, None): (GUIDE_INDEX, HOME, SUPPORT),
     (BRIDGE_GUIDE, "guide-footer"): (IMPORT_GUIDE,),
+    (ORNAMENT_GUIDE, None): (GUIDE_INDEX, HOME, SUPPORT),
+    (ORNAMENT_GUIDE, "guide-footer"): (IMPORT_GUIDE,),
 }
 REQUIRED_GUIDE_APP_STORE_LINKS = {
     IMPORT_GUIDE: "guide-footer",
@@ -100,6 +111,7 @@ REQUIRED_GUIDE_APP_STORE_LINKS = {
     ASTRONAUT_GUIDE: "guide-footer",
     PLANT_GUIDE: "guide-footer",
     BRIDGE_GUIDE: "guide-footer",
+    ORNAMENT_GUIDE: "guide-footer",
 }
 CONTENT_CONTAINERS = {"article", "aside", "footer", "header", "main", "nav", "section"}
 RELEASE_HEADING = re.compile(r"Version ([0-9]+)\.([0-9]+)\.([0-9]+)")
